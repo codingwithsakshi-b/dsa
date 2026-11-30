@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #172a2a;
+  --color-muted: #748582;
+  --color-line: #e6eeeb;
+  --color-paper: #f6f9f7;
+  --color-mint: #e8f4ef;
+  --color-teal: #167c70;
+  --color-teal-dark: #11675e;
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: #172a2a;
+  background: #f6f9f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e6eeeb;
+  --color-muted: #a5b2ae;
+  --color-line: #31403b;
+  --color-paper: #18231f;
+  --color-mint: #203b34;
+  --color-teal: #55bba8;
+  --color-teal-dark: #9ad9cb;
+  color: #e6eeeb;
+  background: #141e1b;
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .bg-white {
+  background-color: #1c2924;
+}
+
+[data-theme="dark"] .bg-paper {
+  background-color: #18231f;
+}
+
+[data-theme="dark"] .nav-active {
+  background-color: #203b34;
+  color: #9ad9cb;
+}
+
+[data-theme="dark"] .sidebar-surface,
+[data-theme="dark"] .topbar-surface {
+  background-color: rgb(24 35 31 / 94%);
+}
+
+[data-theme="dark"] .text-white {
+  color: #14251f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  color: var(--color-ink);
+}
+
+.field-control {
+  min-height: 40px;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background-color: white;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-control:focus {
+  border-color: var(--color-teal);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(22 124 112 / 12%);
+}
+
+.field-control::placeholder {
+  color: var(--color-muted);
+}
+
+[data-theme="dark"] .field-control {
+  background-color: #1c2924;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: #103f39;
+  background: #ccebe1;
+}
+
+:focus-visible {
+  outline: 3px solid #8ccfc0;
+  outline-offset: 2px;
+}
+
+.page-enter {
+  animation: page-enter 220ms ease-out both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
